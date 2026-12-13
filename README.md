@@ -1,6 +1,6 @@
 # MVP — Previsão de inadimplência de cartão de crédito
 
-Pós-graduação PUC-Rio · Engenharia de Sistemas de Software Inteligentes + Desenvolvimento Full Stack Básico.
+MVP da sprint: Qualidade de Software, Segurança e Sistemas Inteligentes
 
 Modelo de classificação (KNN, Árvore, Naive Bayes e SVM) treinado no dataset
 [Default of Credit Card Clients (UCI)](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients),
@@ -21,7 +21,7 @@ scripts/    baixar_dataset.py
 ## Passo a passo
 
 1. **Dataset:** `pip install pandas xlrd && python scripts/baixar_dataset.py` gera `data/default_credit_card.csv`. Faça commit dele no GitHub.
-2. **Notebook:** abra `notebook/MVP_Inadimplencia_Cartao.ipynb` no Colab, troque `SEU_USUARIO/SEU_REPO` em `DATA_URL` pela URL raw do seu CSV e rode tudo (Ambiente de execução → Executar tudo). O Colab baixa `modelo_exportado.zip`.
+2. **Notebook:** abra `notebook/MVP_Inadimplencia_Cartao.ipynb` no Colab, e rode tudo (Ambiente de execução → Executar tudo). O Colab baixa `modelo_exportado.zip`.
 3. **Modelo:** extraia o zip em `backend/model/` (três arquivos: `.joblib`, `teste.csv`, `metadata.json`).
 4. **Ambiente:** `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
 5. **Testes:** `cd backend && python -m pytest`
@@ -37,10 +37,10 @@ scripts/    baixar_dataset.py
 `backend/tests/test_modelo.py` falha se, no conjunto de teste, o modelo ficar abaixo de:
 
 | Métrica (classe inadimplente) | Mínimo |
-|---|---|
-| Recall | 0,50 |
-| F1 | 0,45 |
-| ROC-AUC | 0,70 |
+| ----------------------------- | ------ |
+| Recall                        | 0,50   |
+| F1                            | 0,45   |
+| ROC-AUC                       | 0,70   |
 
 Ao substituir o modelo, rode o PyTest: se falhar, não implante.
 **Ajuste os limites** depois de ver as métricas reais do seu notebook (deixe-os um pouco abaixo do desempenho obtido).
