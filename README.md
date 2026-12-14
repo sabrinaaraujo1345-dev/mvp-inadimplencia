@@ -9,7 +9,7 @@ Flask com um front-end em HTML/CSS/JS. Um teste PyTest verifica o desempenho mí
 antes de qualquer troca do modelo.
 
 - Notebook no Colab: [abrir no Colab](https://colab.research.google.com/github/sabrinaaraujo1345-dev/mvp-inadimplencia/blob/main/notebook/MVP_Inadimplencia_Cartao.ipynb)
-- Vídeo de apresentação: [link do vídeo]
+- Vídeo de apresentação: https://youtu.be/5QKDAFac0qI 
 
 ## Dataset
 
