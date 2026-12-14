@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risco de Inadimplência — MVP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Risco de inadimplência de cartão de crédito</h1>
+    <p class="sub">Preencha os dados do cliente e o modelo de machine learning estima se ele deve atrasar o pagamento no próximo mês.</p>
+
+    <form id="form">
+      <fieldset>
+        <legend>Perfil</legend>
+        <label>Limite de crédito (NT$)
+          <input type="number" name="LIMIT_BAL" min="0" step="1000" value="50000" required>
+        </label>
+        <label>Idade
+          <input type="number" name="AGE" min="18" max="100" value="35" required>
+        </label>
+        <label>Escolaridade
+          <select name="EDUCATION">
+            <option value="1">Pós-graduação</option>
+            <option value="2" selected>Graduação</option>
+            <option value="3">Ensino médio</option>
+            <option value="4">Outros</option>
+          </select>
+        </label>
+        <label>Estado civil
+          <select name="MARRIAGE">
+            <option value="1" selected>Casado(a)</option>
+            <option value="2">Solteiro(a)</option>
+            <option value="3">Outros</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Histórico de pagamento (status)</legend>
+        <p class="hint">-2 = sem consumo · -1 = pago em dia · 0 = crédito rotativo · 1 a 8 = meses de atraso</p>
+        <label>Mês mais recente
+          <input type="number" name="PAY_1" min="-2" max="8" value="0" required>
+        </label>
+        <label>1 mês antes
+          <input type="number" name="PAY_2" min="-2" max="8" value="0" required>
+        </label>
+        <label>2 meses antes
+          <input type="number" name="PAY_3" min="-2" max="8" value="0" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Valores (NT$)</legend>
+        <label>Fatura — mês mais recente
+          <input type="number" name="BILL_AMT1" step="100" value="20000" required>
+        </label>
+        <label>Fatura — 1 mês antes
+          <input type="number" name="BILL_AMT2" step="100" value="19000" required>
+        </label>
+        <label>Pagamento — mês mais recente
+          <input type="number" name="PAY_AMT1" min="0" step="100" value="2000" required>
+        </label>
+        <label>Pagamento — 1 mês antes
+          <input type="number" name="PAY_AMT2" min="0" step="100" value="2000" required>
+        </label>
+      </fieldset>
+
+      <button type="submit" id="botao">Prever risco</button>
+    </form>
+
+    <section id="resultado" class="resultado" hidden aria-live="polite"></section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

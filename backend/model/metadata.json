@@ -1,0 +1,23 @@
+{
+  "modelo": "SVM",
+  "features": [
+    "LIMIT_BAL",
+    "AGE",
+    "EDUCATION",
+    "MARRIAGE",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "PAY_AMT1",
+    "PAY_AMT2"
+  ],
+  "metricas": {
+    "acuracia": 0.7715,
+    "precisao": 0.4855,
+    "recall": 0.5546,
+    "f1": 0.5178,
+    "roc_auc": 0.751
+  }
+}
